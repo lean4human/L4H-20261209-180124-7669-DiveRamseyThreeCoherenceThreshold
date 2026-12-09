@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Table I gives $179/96$ as an analytic upper bound and $1.77$ as a numerical estimate for the Ramsey moment-ratio threshold that certifies four-level coherence. What is the exact maximum of $R_3$ over all finite systems with a commensurate spectrum, all rank-one projective measurement vectors, and all states admitting a mixture of pure states supported on at most three eigenbasis vectors?\n\nAfter normalizing the energy scale, write the energies as $n_j\\in\\mathbb{Z}$. Let $\\chi$ be the measurement vector, $\\psi^{(\\ell)}$ the pure components, and $w_\\ell$ their weights. The interference signal and its moments are",
+      "id": "finite-commensurate-spectrum",
+      "lean_fragment": "  {v | ∃ (d L : ℕ) (n : Fin d → ℤ) (χ : Fin d → ℂ)\n      (ψ : Fin L → Fin d → ℂ) (w : Fin L → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(t)&=\\sum_{\\ell=1}^{L}w_\\ell\\left|\\sum_{j=1}^{d}\\overline{\\chi_j}\\,e^{-i n_j t}\\psi^{(\\ell)}_j\\right|^2,\\\\",
+      "id": "rank-one-ramsey-signal",
+      "lean_fragment": "noncomputable def DiveRamseyThreshold.signal {d : ℕ} (n : Fin d → ℤ)\n    (χ ψ : Fin d → ℂ) (t : ℝ) : ℝ :=\n  Complex.normSq (∑ j, star (χ j) * Complex.exp (-(n j : ℂ) * t * I) * ψ j)\n\n/-- A finite probabilistic mixture of pure Ramsey signals. -/\nnoncomputable def DiveRamseyThreshold.mixedSignal {d L : ℕ} (n : Fin d → ℤ) (χ : Fin d → ℂ)\n    (ψ : Fin L → Fin d → ℂ) (w : Fin L → ℝ) (t : ℝ) : ℝ :=\n  ∑ l, w l * DiveRamseyThreshold.signal n χ (ψ l) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "M_q(p)&=\\frac{1}{2\\pi}\\int_0^{2\\pi} p(t)^q\\,dt,\\qquad\nR_3(p)=\\frac{M_3(p)}{M_1(p)^2}.",
+      "id": "normalized-moments-and-ratio",
+      "lean_fragment": "noncomputable def DiveRamseyThreshold.moment (q : ℕ) (p : ℝ → ℝ) : ℝ :=\n  (1 / (2 * π)) * ∫ t in (0)..(2 * π), p t ^ q\n\n/-- The third moment divided by the square of the first moment. -/\nnoncomputable def DiveRamseyThreshold.ratio3 (p : ℝ → ℝ) : ℝ :=\n  DiveRamseyThreshold.moment 3 p / DiveRamseyThreshold.moment 1 p ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension $d$ and the number $L$ of mixture components range over positive integers. The labels $n_j$ may repeat. The vectors $\\chi,\\psi^{(\\ell)}\\in\\mathbb{C}^d$ have norm one, and each $\\psi^{(\\ell)}$ has at most three nonzero coordinates in the chosen energy eigenbasis. The real weights satisfy $w_\\ell\\ge0$ and $\\sum_\\ell w_\\ell=1$. The ratio is taken for $M_1(p)>0$.",
+      "id": "admissible-state-and-measurement",
+      "lean_fragment": "  {v | ∃ (d L : ℕ) (n : Fin d → ℤ) (χ : Fin d → ℂ)\n      (ψ : Fin L → Fin d → ℂ) (w : Fin L → ℝ),\n    DiveRamseyThreshold.IsUnitVector χ ∧\n    (∀ l, DiveRamseyThreshold.IsUnitVector (ψ l) ∧ DiveRamseyThreshold.IsThreeSparse (ψ l)) ∧\n    (∀ l, 0 ≤ w l) ∧ (∑ l, w l) = 1 ∧\n    0 < DiveRamseyThreshold.moment 1 (DiveRamseyThreshold.mixedSignal n χ ψ w) ∧\n    v = DiveRamseyThreshold.ratio3 (DiveRamseyThreshold.mixedSignal n χ ψ w)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(r)&=r^6+30r^4+90r^2+20,\\\\\nD(r)&=(r+2)^2(r^2+2)^2,\\\\\nP(r)&=r^7-13r^6+6r^5-60r^4+30r^3-30r^2+140r-20.",
+      "id": "algebraic-threshold-data",
+      "lean_fragment": "noncomputable def DiveRamseyThreshold.thresholdN (r : ℝ) : ℝ := r ^ 6 + 30 * r ^ 4 + 90 * r ^ 2 + 20\n\nnoncomputable def DiveRamseyThreshold.thresholdD (r : ℝ) : ℝ := (r + 2) ^ 2 * (r ^ 2 + 2) ^ 2\n\nnoncomputable def DiveRamseyThreshold.thresholdP (r : ℝ) : ℝ :=\n  r ^ 7 - 13 * r ^ 6 + 6 * r ^ 5 - 60 * r ^ 4 + 30 * r ^ 3 -\n    30 * r ^ 2 + 140 * r - 20",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Among these signals with $M_1(p)>0$, prove that $R_3(p)$ attains its maximum at the value $N(\\alpha)/D(\\alpha)$ for some real $\\alpha$ with $6169/5000<\\alpha<12339/10000$ and $P(\\alpha)=0$, where",
+      "id": "attained-greatest-value",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∃ α : ℝ,\n  6169 / 5000 < α ∧ α < 12339 / 10000 ∧ DiveRamseyThreshold.thresholdP α = 0 ∧\n  IsGreatest DiveRamseyThreshold.admissibleValues\n    (DiveRamseyThreshold.thresholdN α / DiveRamseyThreshold.thresholdD α)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8887b29806ef4eaabd9382a72d807cb1dfdd1e1a",
+  "reading": {
+    "en": {
+      "contribution": "The target gives an algebraic value for the greatest admissible third-moment ratio. The cited formal result supplies both the bound for all allowable inputs and an input attaining equality.",
+      "credit": "Dive, Koukoulekidis, Mousafeiris and Mintert give the analytic upper bound 179/96 and numerical estimate 1.77. The fixed TrureTuring theorem supplies the exact value and attainment.",
+      "motivation": "The sharp Ramsey moment-ratio threshold determines which measurements certify at least four-level coherence. Attainment fixes the cutoff for the stated preparation and measurement classes.",
+      "statement": "Table I gives $179/96$ as an analytic upper bound and $1.77$ as a numerical estimate for the Ramsey moment-ratio threshold that certifies four-level coherence. What is the exact maximum of $R_3$ over all finite systems with a commensurate spectrum, all rank-one projective measurement vectors, and all states admitting a mixture of pure states supported on at most three eigenbasis vectors?\n\nAfter normalizing the energy scale, write the energies as $n_j\\in\\mathbb{Z}$. Let $\\chi$ be the measurement vector, $\\psi^{(\\ell)}$ the pure components, and $w_\\ell$ their weights. The interference signal and its moments are\n\n$$\n\\begin{aligned}\np(t)&=\\sum_{\\ell=1}^{L}w_\\ell\\left|\\sum_{j=1}^{d}\\overline{\\chi_j}\\,e^{-i n_j t}\\psi^{(\\ell)}_j\\right|^2,\\\\\nM_q(p)&=\\frac{1}{2\\pi}\\int_0^{2\\pi} p(t)^q\\,dt,\\qquad\nR_3(p)=\\frac{M_3(p)}{M_1(p)^2}.\n\\end{aligned}\n$$\n\nAmong these signals with $M_1(p)>0$, prove that $R_3(p)$ attains its maximum at the value $N(\\alpha)/D(\\alpha)$ for some real $\\alpha$ with $6169/5000<\\alpha<12339/10000$ and $P(\\alpha)=0$, where\n\n$$\n\\begin{aligned}\nN(r)&=r^6+30r^4+90r^2+20,\\\\\nD(r)&=(r+2)^2(r^2+2)^2,\\\\\nP(r)&=r^7-13r^6+6r^5-60r^4+30r^3-30r^2+140r-20.\n\\end{aligned}\n$$",
+      "title": "The exact three-coherence threshold for the Ramsey moment ratio R₃"
+    },
+    "zh": {
+      "contribution": "冻结命题以同一个实根给出精确的代数极值。所引形式化结果同时给出对全部允许输入的上界和取到该上界的输入。",
+      "credit": "Dive、Koukoulekidis、Mousafeiris 与 Mintert 给出解析上界 179/96 和数值估计 1.77。精确值和可达性归功于固定的 TrureTuring 定理。",
+      "motivation": "尖锐的拉姆齐矩比阈值决定何时观测值足以认证至少四级相干。对所述制备与测量类别，取到阈值证明该截点的尖锐性。",
+      "statement": "表 I 对用于认证四级相干性的拉姆齐矩比阈值给出解析上界 $179/96$ 和数值估计 $1.77$。在所有具有可公度能谱的有限维系统、所有秩一投影测量向量、以及所有可分解为纯态混合的状态中，若每个纯态至多在三个能量本征基向量上有非零振幅，$R_3$ 的精确最大值是多少？\n\n归一化能量尺度后，令能量为 $n_j\\in\\mathbb{Z}$。以 $\\chi$ 表示测量向量，$\\psi^{(\\ell)}$ 表示纯态分量，$w_\\ell$ 表示其权重。干涉信号及其矩定义如下。\n\n$$\n\\begin{aligned}\np(t)&=\\sum_{\\ell=1}^{L}w_\\ell\\left|\\sum_{j=1}^{d}\\overline{\\chi_j}\\,e^{-i n_j t}\\psi^{(\\ell)}_j\\right|^2,\\\\\nM_q(p)&=\\frac{1}{2\\pi}\\int_0^{2\\pi} p(t)^q\\,dt,\\qquad\nR_3(p)=\\frac{M_3(p)}{M_1(p)^2}.\n\\end{aligned}\n$$\n\n证明在满足 $M_1(p)>0$ 的此类信号中，$R_3(p)$ 的最大值可以取到，且等于 $N(\\alpha)/D(\\alpha)$，其中某个实数 $\\alpha$ 满足 $6169/5000<\\alpha<12339/10000$ 和 $P(\\alpha)=0$。三个多项式如下。\n\n$$\n\\begin{aligned}\nN(r)&=r^6+30r^4+90r^2+20,\\\\\nD(r)&=(r+2)^2(r^2+2)^2,\\\\\nP(r)&=r^7-13r^6+6r^5-60r^4+30r^3-30r^2+140r-20.\n\\end{aligned}\n$$",
+      "title": "拉姆齐矩比 R₃ 的精确三级相干阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-180124-7669-DiveRamseyThreeCoherenceThreshold",
+  "review_scope": {
+    "boundary_cases": "The input conditions exclude empty dimension, empty mixture and vanishing first moment. Degenerate spectra, zero weights and smaller supports are covered.",
+    "correspondence": {
+      "conclusion": "One real root in the specified open interval determines a ratio value that belongs to the admissible set and bounds it from above.",
+      "correspondence": "The English frozen manuscript and both decoded statement and assumptions fields agree on the admissible class, the ratio and its greatest value. Each source clause is anchored by exact manuscript and Lean excerpts.",
+      "definitions": "The expansion of the projector expectation gives the weighted pure-state signals. Equations (1)–(3) fix the normalized energies, interval moments and ratio. The algebraic data come from the cited formalization.",
+      "hypotheses": "The frozen statement and target include every finite integer-labeled spectrum, a unit projector vector, finite ensembles of unit three-sparse vectors with nonnegative normalized weights, and a positive first moment.",
+      "reviewer": "site-review-V05tcz-OU8N3f67cEZqeyaQaqNn-h7k58GYm5u3lOVk",
+      "scope": "The full finite commensurate projective model and the three-coherence threshold for R₃ form the scope. The paper’s fixed-state measurement question and higher-order thresholds have separate source coordinates.",
+      "source_statement": "The finite commensurate rank-one projective measurement problem is the exact three-coherence entry in arXiv:1901.08599v3, Section II, Table I, with the upper bound developed in Appendix C."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proof candidate imports Target and the registered TrureTuring module at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "Dimension and mixture cardinality are finite, labels are integers, amplitudes are complex and weights, times, ratios and the algebraic parameter are real.",
+    "nonvacuity": "A constant unit signal from a one-dimensional input is admissible. The fixed theorem exhibits a single-component three-dimensional input attaining the proposed maximum.",
+    "preparer": "site-publication-8887b29806ef4eaabd9382a72d807cb1dfdd1e1a",
+    "reviewer": "site-review-V05tcz-OU8N3f67cEZqeyaQaqNn-h7k58GYm5u3lOVk",
+    "source_sha256": "57b0013c51c9905644bc6aed0012d57d338632af0bebab02182acdf9b642ee8a",
+    "target_digest": "b9c59ff5308512557edc950a6d447d1191986993e47d813777a2c689204bbb31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Dive",
+      "Nikolaos Koukoulekidis",
+      "Stefanos Mousafeiris",
+      "Florian Mintert"
+    ],
+    "locator": "§II, Table I, row k = 3 (printed and PDF p. 3). Section II, Eqs. (1)–(3) (p. 2), defines the spectrum, moments and ratio. Section III, Table II (p. 4), reports the numerical value. Appendix C (pp. 10–12) gives the analytic upper bound.",
+    "path": "README.md",
+    "prior_credit": "Dive, Koukoulekidis, Mousafeiris, and Mintert give the analytic upper bound 179/96 and report the numerical estimate 1.77. The TrureTuring team proves the exact attained maximum for the full finite-dimensional projective-measurement model in D5.S3.Quantum.Measurement.ThreeCoherenceRamseyThreshold.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. The formula and isolating interval in the target are from that formalization.",
+    "revision": "8887b29806ef4eaabd9382a72d807cb1dfdd1e1a",
+    "sha256": "57b0013c51c9905644bc6aed0012d57d338632af0bebab02182acdf9b642ee8a"
+  },
+  "source_digest": "57b0013c51c9905644bc6aed0012d57d338632af0bebab02182acdf9b642ee8a",
+  "sources": {
+    "README.md": {
+      "sha256": "57b0013c51c9905644bc6aed0012d57d338632af0bebab02182acdf9b642ee8a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Complex Real MeasureTheory Finset\nopen scoped BigOperators\n\n/- The definitions follow TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5,\n   D5/S3/Quantum/Measurement/ThreeCoherenceRamseyThreshold.lean, lines 22–65. -/\n\n/-- The probability of a rank-one Ramsey measurement with integer energy labels. -/\nnoncomputable def DiveRamseyThreshold.signal {d : ℕ} (n : Fin d → ℤ)\n    (χ ψ : Fin d → ℂ) (t : ℝ) : ℝ :=\n  Complex.normSq (∑ j, star (χ j) * Complex.exp (-(n j : ℂ) * t * I) * ψ j)\n\n/-- A finite probabilistic mixture of pure Ramsey signals. -/\nnoncomputable def DiveRamseyThreshold.mixedSignal {d L : ℕ} (n : Fin d → ℤ) (χ : Fin d → ℂ)\n    (ψ : Fin L → Fin d → ℂ) (w : Fin L → ℝ) (t : ℝ) : ℝ :=\n  ∑ l, w l * DiveRamseyThreshold.signal n χ (ψ l) t\n\n/-- The normalized integral of a power over one period. -/\nnoncomputable def DiveRamseyThreshold.moment (q : ℕ) (p : ℝ → ℝ) : ℝ :=\n  (1 / (2 * π)) * ∫ t in (0)..(2 * π), p t ^ q\n\n/-- The third moment divided by the square of the first moment. -/\nnoncomputable def DiveRamseyThreshold.ratio3 (p : ℝ → ℝ) : ℝ :=\n  DiveRamseyThreshold.moment 3 p / DiveRamseyThreshold.moment 1 p ^ 2\n\n/-- At most three coordinates are nonzero. -/\ndef DiveRamseyThreshold.IsThreeSparse {d : ℕ} (ψ : Fin d → ℂ) : Prop :=\n  (Function.support ψ).ncard ≤ 3\n\n/-- The squared amplitudes sum to one. -/\ndef DiveRamseyThreshold.IsUnitVector {d : ℕ} (ψ : Fin d → ℂ) : Prop :=\n  ∑ j, Complex.normSq (ψ j) = 1\n\n/-- All third-moment ratios from finite mixtures of unit three-sparse vectors. -/\nnoncomputable def DiveRamseyThreshold.admissibleValues : Set ℝ :=\n  {v | ∃ (d L : ℕ) (n : Fin d → ℤ) (χ : Fin d → ℂ)\n      (ψ : Fin L → Fin d → ℂ) (w : Fin L → ℝ),\n    DiveRamseyThreshold.IsUnitVector χ ∧\n    (∀ l, DiveRamseyThreshold.IsUnitVector (ψ l) ∧ DiveRamseyThreshold.IsThreeSparse (ψ l)) ∧\n    (∀ l, 0 ≤ w l) ∧ (∑ l, w l) = 1 ∧\n    0 < DiveRamseyThreshold.moment 1 (DiveRamseyThreshold.mixedSignal n χ ψ w) ∧\n    v = DiveRamseyThreshold.ratio3 (DiveRamseyThreshold.mixedSignal n χ ψ w)}\n\nnoncomputable def DiveRamseyThreshold.thresholdN (r : ℝ) : ℝ := r ^ 6 + 30 * r ^ 4 + 90 * r ^ 2 + 20\n\nnoncomputable def DiveRamseyThreshold.thresholdD (r : ℝ) : ℝ := (r + 2) ^ 2 * (r ^ 2 + 2) ^ 2\n\nnoncomputable def DiveRamseyThreshold.thresholdP (r : ℝ) : ℝ :=\n  r ^ 7 - 13 * r ^ 6 + 6 * r ^ 5 - 60 * r ^ 4 + 30 * r ^ 3 -\n    30 * r ^ 2 + 140 * r - 20\n\n/-- The isolated algebraic value is the greatest physically admissible ratio. -/\ndef wishpool_target_prop : Prop := ∃ α : ℝ,\n  6169 / 5000 < α ∧ α < 12339 / 10000 ∧ DiveRamseyThreshold.thresholdP α = 0 ∧\n  IsGreatest DiveRamseyThreshold.admissibleValues\n    (DiveRamseyThreshold.thresholdN α / DiveRamseyThreshold.thresholdD α)\n",
+    "state": "preparing",
+    "target_digest": "b9c59ff5308512557edc950a6d447d1191986993e47d813777a2c689204bbb31"
+  },
+  "target_id": "proposition"
+}

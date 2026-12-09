@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated labels represent degeneracy and gaps between integer labels allow missing levels. Translation introduces a global phase.",
+      "clause": "finite-commensurate-spectrum",
+      "conclusion": "The greatest-element comparison therefore covers all the allowed Hamiltonians, measurement vectors and mixtures through their ratios.",
+      "definitions": "A finite commensurate spectrum becomes integer-valued when the common energy step is the unit and the energy origin is shifted.",
+      "dependencies": "Equation (1) specifies the normalized spectrum. Fin d → ℤ in admissibleValues carries its labels with repetitions.",
+      "hypotheses": "The spectrum is indexed by the chosen orthonormal energy basis. The formula includes any finite commensurate spacing pattern.",
+      "nonvacuity": "A single basis vector with integer energy zero yields a constant signal when preparation and measurement use that vector.",
+      "quantifiers": "Every finite dimension and every assignment of integer energies can occur as a witness in the set of ratios.",
+      "scope_and_credit": "The paper introduces the commensurate spectral model on page 2. Table I and Appendix C locate the three-coherence threshold question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight contributes zero. Equal energies share their phases, and a pure preparation is the single-component case.",
+      "clause": "rank-one-ramsey-signal",
+      "conclusion": "Expanding the density matrix trace against the rank-one projection yields this ensemble signal by linearity in the state.",
+      "definitions": "The signal is the weighted sum of squared moduli of amplitudes with conjugated measurement coordinates and negative unitary phase.",
+      "dependencies": "The probability formula before Section II and equation (2) supply the source definition. Lean uses star, Complex.exp and Complex.normSq.",
+      "hypotheses": "The same energy labels and unit measurement vector apply to all components. Each weight belongs to its corresponding pure vector.",
+      "nonvacuity": "With preparation and measurement equal to a single energy-basis vector, the scalar amplitude has modulus one for every time.",
+      "quantifiers": "The inner sum enumerates all basis coordinates. The outer sum runs over the components of one chosen finite ensemble.",
+      "scope_and_credit": "The published experiment defines the projective signal. The frozen claim uses a single rank-one projector and mixes preparation states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant nonzero signal has finite moments and passes the denominator condition. The zero signal is excluded by positivity.",
+      "clause": "normalized-moments-and-ratio",
+      "conclusion": "The ratio entering the maximization agrees with equation (3) at n=3 and retains the exponent two on the first moment.",
+      "definitions": "The interval integral of the qth power is divided by 2π. The third moment ratio divides the third moment by the square of the first.",
+      "dependencies": "Equations (2) and (3) give the moment and ratio. The Lean interval integral has the same endpoints and normalization.",
+      "hypotheses": "The time interval is one normalized spectral period. The ratio set separately requires a positive first moment of the mixed signal.",
+      "nonvacuity": "A unit constant signal has both the first and third moments equal to one and contributes the value one.",
+      "quantifiers": "The moment definition takes a natural-number index q. The target specializes it to the first and third moments.",
+      "scope_and_credit": "The ratio is the paper’s R₃ certifier. The published bound and numerical estimate motivate its exact maximization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the unit condition fails and for zero components the weight sum is zero. Zero-weight entries and one- or two-coordinate supports are allowed.",
+      "clause": "admissible-state-and-measurement",
+      "conclusion": "The set contains exactly the ratio values realized by the chosen finite ensembles and normalized projective measurements with a defined ratio.",
+      "definitions": "IsUnitVector sums squared moduli to one and IsThreeSparse bounds the cardinality of the support by three.",
+      "dependencies": "Page 1 defines mixed-state coherence through decompositions and Table I identifies the four-coherence witness direction. Definitions and membership are in Target.lean lines 27–43.",
+      "hypotheses": "The vectors are unit vectors, every pure component has support size at most three, the weights are nonnegative and sum to one, and the first moment is positive.",
+      "nonvacuity": "One normalized basis vector in dimension one, weight one and the same unit measurement vector furnish an admissible input.",
+      "quantifiers": "For a value in the set there exist a dimension, a finite ensemble and a projector. Every chosen component satisfies unit norm and sparsity.",
+      "scope_and_credit": "The paper’s coherence criterion becomes existence of a pure-state decomposition whose components each have at most three nonzero amplitudes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict positive interval lies away from the possible real zero of the denominator at r=−2.",
+      "clause": "algebraic-threshold-data",
+      "conclusion": "The polynomial definitions fix the exact candidate value and root condition that the extremum clause must certify.",
+      "definitions": "The coefficients and exponents of N, D and P agree term by term. The denominator is the product of the two squared factors.",
+      "dependencies": "The local definitions on lines 45–51 correspond to thresholdN, thresholdD and thresholdP at upstream lines 54–60.",
+      "hypotheses": "The root in the stated interval is positive, so both α+2 and α²+2 are positive and the denominator is strictly positive.",
+      "nonvacuity": "The fixed declaration obtains a real root in the stated interval and uses the corresponding positive denominator in its witness.",
+      "quantifiers": "The three polynomials are functions of a real argument r. The following target clause evaluates each at the same existentially chosen α.",
+      "scope_and_credit": "The algebraic data are credited to the fixed TrureTuring result. The paper supplies the optimization and the analytic and numerical benchmarks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints of the root interval are excluded. Equality is permitted in the ratio comparison and required for the attaining input.",
+      "clause": "attained-greatest-value",
+      "conclusion": "The same value N(α)/D(α) is both a universal upper bound and attained by an admissible system, measurement and preparation.",
+      "definitions": "IsGreatest expands to membership of the proposed value and a comparison placing every admissible value below or equal to it.",
+      "dependencies": "The fixed upstream claim uses the same admissible set and algebraic definitions. Its result supplies the root, membership and comparison.",
+      "hypotheses": "The root endpoints are exactly 6169/5000 and 12339/10000. Membership incorporates the positive first moment of the entire mixed signal.",
+      "nonvacuity": "Upstream threshold_attained exhibits three equally spaced labels and a unit projector and pure state with populations (1,α,1)/(α+2).",
+      "quantifiers": "There exists one real α in the strict interval with P(α)=0. The ratio bound then applies to every member of admissibleValues.",
+      "scope_and_credit": "Table I and Appendix C leave the sharp three-coherence maximum open in the cited version. The attained algebraic maximum is the team’s fixed formal result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "346e0bbf5f026abcc29b989a9367bf90057f6744208b14c1fd82659eee273220",
+  "repository": "lean4human/L4H-20261209-180124-7669-DiveRamseyThreeCoherenceThreshold",
+  "reviewer_operation": "site-review-V05tcz-OU8N3f67cEZqeyaQaqNn-h7k58GYm5u3lOVk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the optimization scope, normalized energies, projective Ramsey signal, moments and ratio, admissibility conditions, algebraic data, and attainment. Every proof obligation is covered by the six anchored clauses. The proof of the greatest-element statement covers every admissible ratio and gives one attaining configuration. The paper’s 179/96 upper bound and 1.77 numerical estimate document the original gap. The fixed TrureTuring declaration supplies the algebraic value, the universal bound and attainment.",
+  "source_digest": "57b0013c51c9905644bc6aed0012d57d338632af0bebab02182acdf9b642ee8a",
+  "target_id": "proposition"
+}
