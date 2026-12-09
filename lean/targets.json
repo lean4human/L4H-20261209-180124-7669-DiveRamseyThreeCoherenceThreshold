@@ -24,6 +24,30 @@
           "value": "测得的 $R_3$ 严格超过这个阈值即可认证至少四级相干。阈值可以取到，因此在所述状态和测量范围内，这个界是尖锐的。"
         }
       },
+      "review": {
+        "boundary_cases": "The input conditions exclude empty dimension, empty mixture and vanishing first moment. Degenerate spectra, zero weights and smaller supports are covered.",
+        "correspondence": {
+          "conclusion": "One real root in the specified open interval determines a ratio value that belongs to the admissible set and bounds it from above.",
+          "correspondence": "The English frozen manuscript and both decoded statement and assumptions fields agree on the admissible class, the ratio and its greatest value. Each source clause is anchored by exact manuscript and Lean excerpts.",
+          "definitions": "The expansion of the projector expectation gives the weighted pure-state signals. Equations (1)–(3) fix the normalized energies, interval moments and ratio. The algebraic data come from the cited formalization.",
+          "hypotheses": "The frozen statement and target include every finite integer-labeled spectrum, a unit projector vector, finite ensembles of unit three-sparse vectors with nonnegative normalized weights, and a positive first moment.",
+          "reviewer": "site-review-V05tcz-OU8N3f67cEZqeyaQaqNn-h7k58GYm5u3lOVk",
+          "scope": "The full finite commensurate projective model and the three-coherence threshold for R₃ form the scope. The paper’s fixed-state measurement question and higher-order thresholds have separate source coordinates.",
+          "source_statement": "The finite commensurate rank-one projective measurement problem is the exact three-coherence entry in arXiv:1901.08599v3, Section II, Table I, with the upper bound developed in Appendix C."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proof candidate imports Target and the registered TrureTuring module at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "Dimension and mixture cardinality are finite, labels are integers, amplitudes are complex and weights, times, ratios and the algebraic parameter are real.",
+        "evidence": {
+          "audit_sha256": "65699a19d56adb264c248f47418188b2e9b1d403eec537f4cdcb82b8bfc0aecc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "346e0bbf5f026abcc29b989a9367bf90057f6744208b14c1fd82659eee273220"
+        },
+        "nonvacuity": "A constant unit signal from a one-dimensional input is admissible. The fixed theorem exhibits a single-component three-dimensional input attaining the proposed maximum.",
+        "preparer": "site-publication-8887b29806ef4eaabd9382a72d807cb1dfdd1e1a",
+        "reviewer": "site-review-V05tcz-OU8N3f67cEZqeyaQaqNn-h7k58GYm5u3lOVk",
+        "source_sha256": "57b0013c51c9905644bc6aed0012d57d338632af0bebab02182acdf9b642ee8a",
+        "target_digest": "b9c59ff5308512557edc950a6d447d1191986993e47d813777a2c689204bbb31"
+      },
       "source": {
         "authors": [
           "Benjamin Dive",
@@ -37,7 +61,7 @@
         "revision": "8887b29806ef4eaabd9382a72d807cb1dfdd1e1a",
         "sha256": "57b0013c51c9905644bc6aed0012d57d338632af0bebab02182acdf9b642ee8a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b9c59ff5308512557edc950a6d447d1191986993e47d813777a2c689204bbb31"
     }
   }
